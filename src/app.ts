@@ -4,6 +4,7 @@ import { errorHandler, notFoundHandler } from "./error-handlers.ts";
 
 export const app = express();
 
+app.use(express.json());
 app.use(seatRouter);
-app.use(notFoundHandler)
-app.use(errorHandler)
+app.use(notFoundHandler);
+app.use(errorHandler);

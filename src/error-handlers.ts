@@ -14,6 +14,10 @@ export function errorHandler(error: unknown, request: Request, response: Respons
     response.status(400).json({ error: "Invalid request", issues: error.issues });
     return;
   }
+  if (error instanceof Error && "status" in error && typeof error.status === "number" && error.status < 500) {
+    response.status(error.status).json({ error: error.message });
+    return;
+  }
   console.error(error);
   response.status(500).json({ error: "Internal server error" });
 }
